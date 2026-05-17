@@ -1,0 +1,71 @@
+.edit-transaction-page {
+  min-height: 100vh;
+  background-color: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.edit-form-container {
+  width: 450px;
+  background-color: white;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.edit-form-container h1 {
+  margin-bottom: 24px;
+  text-align: center;
+  color: #111827;
+}
+
+.edit-transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.edit-transaction-form label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.edit-transaction-form input,
+.edit-transaction-form select,
+.edit-transaction-form textarea {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.edit-transaction-form input:focus,
+.edit-transaction-form select:focus,
+.edit-transaction-form textarea:focus {
+  border-color: #2563eb;
+}
+
+.edit-transaction-form textarea {
+  resize: none;
+  min-height: 100px;
+}
+
+.edit-transaction-form button {
+  margin-top: 10px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: #f59e0b;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.edit-transaction-form button:hover {
+  background-color: #d97706;
+}

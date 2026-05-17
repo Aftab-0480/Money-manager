@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { Navbar } from "../components/Navbar";
 import "./Transactions.css";
 
@@ -40,7 +41,9 @@ export function Transactions() {
       <div className="transactions-page">
         <div className="transactions-header">
           <h1>Transactions</h1>
-          <button className="add-btn">+ Add Transaction</button>
+          <Link to="/add-transaction" className="add-transaction-btn">
+            <button className="add-btn">+ Add Transaction</button>
+          </Link>
         </div>
 
         <div className="transactions-table-container">
