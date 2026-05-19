@@ -1,6 +1,37 @@
+import axios from "axios";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router";
+import { useState } from "react";
+
 import "../pages/Login.css";
 
 export function Login() {
+  const { login } = useAuth(); // it will provide the login function from the AuthContext
+  const navigate = useNavigate(); // it will allow us to navigate to different routes programmatically
+
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
+    try{
+      const response = await axios.post(
+        "http://localhost:3000/user/login",
+        {
+          username, 
+          password
+        }
+      );
+      console.log(response.data);
+
+      login(response.data.data, response.data.token); // gives this to login function so that it could set user and token to provide for every other components
+      navigate("/dashboard"); //it will navigate to dashboard after login
+    }catch(error){
+      console.log(error);
+    }
+  }
+
   return (
     <div className="login-container">
       <h1 className="login-title">Login Page</h1>
@@ -9,15 +40,24 @@ export function Login() {
         className="login-input"
         type="text"
         placeholder="Username"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
       />
 
       <input
         className="login-input"
         type="password"
         placeholder="Password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
       />
 
-      <button className="login-button">Login</button>
+      <button
+        className="login-button"
+        onClick={handleLogin}
+      >
+        Login
+      </button>
     </div>
   );
 }
