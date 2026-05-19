@@ -1,8 +1,8 @@
-const { generateToken } = require('../../jwt');
-const User = require('../models/User');
+const { generateToken } = require("../../jwt");
+const User = require("../models/User");
 
 const registerUser = async (req, res) => {
-    try {
+  try {
     const data = req.body;
 
     // Create a new User document using the mongoose model
@@ -10,40 +10,56 @@ const registerUser = async (req, res) => {
 
     // Save the newUser in database
     const response = await newUser.save();
-    console.log('data saved');
+    console.log("data saved");
 
     const payload = {
-      id: response.id
-    }
+      id: response.id,
+    };
     const token = generateToken(payload);
-    res.status(200).json({token: token});
+    res.status(200).json({
+      token,
+      data: {
+        id: response.id,
+        name: response.name,
+        username: response.username,
+        email: response.email,
+      },
+    });
   } catch (err) {
     console.log(err);
-    res.status(500).json({error: 'Internal server error'});
+    res.status(500).json({ error: "Internal server error" });
   }
-}
+};
 
 const loginUser = async (req, res) => {
-  try{
-    const {username, password} = req.body;
+  try {
+    const { username, password } = req.body;
 
-    const user = await User.findOne({username: username});
+    const user = await User.findOne({ username: username });
 
-    if(!user || !(await user.comparePassword(password))){
-      return res.status(401).json({error: 'Invalid username or password'});
+    if (!user || !(await user.comparePassword(password))) {
+      return res.status(401).json({ error: "Invalid username or password" });
     }
 
     const payload = {
-      id: user.id
-    }
+      id: user.id,
+    };
 
     const token = generateToken(payload);
 
-    res.status(200).json({token: token});
-  }catch(err){
+    res.status(200).json({
+      token,
+      data: {
+        id: user.id,
+        name: user.name,
+        username: user.username,
+        email: user.email,
+      },
+    });
+  } catch (err) {
     console.log(err);
-    res.status(500).json({error: 'Internal Server Error'});
+    res.status(500).json({ error: "Internal Server Error" });
   }
-}
+};
 
-module.exports = {registerUser, loginUser};
+module.exports = { registerUser, loginUser };
