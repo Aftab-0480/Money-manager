@@ -2,38 +2,36 @@ import { Link } from "react-router";
 import { Navbar } from "../components/Navbar";
 import "./Transactions.css";
 
-const transactions = [
-  {
-    id: 1,
-    category: "Food",
-    type: "expense",
-    amount: 500,
-    date: "2026-05-16",
-  },
-  {
-    id: 2,
-    category: "Salary",
-    type: "income",
-    amount: 25000,
-    date: "2026-05-15",
-  },
-  {
-    id: 3,
-    category: "Travel",
-    type: "expense",
-    amount: 1200,
-    date: "2026-05-14",
-  },
-  {
-    id: 4,
-    category: "Shopping",
-    type: "expense",
-    amount: 1800,
-    date: "2026-05-13",
-  },
-];
+import {useState, useEffect} from "react";
+import axios from "axios";
+import {useAuth} from "../context/AuthContext";
+import { useNavigate } from "react-router";
 
 export function Transactions() {
+  const [transactions, setTransactions] = useState([]);
+  const {token} = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchTansactions = async () => {
+      try {
+        const response = await axios.get(
+          "http://localhost:3000/transaction",
+          {
+            headers: {
+              Authorization: `Bearer ${token}` // we need to send the token in the header for authentication, so that backend can verify the user and allow them to get transactions
+            }
+          }
+        )
+        setTransactions(response.data);
+      }catch(error){
+        console.log(error);
+      }
+    }
+    fetchTansactions();
+
+  },[token]) // we need to add token in the dependency array, because if token changes then we need to fetch transactions again with new token for authentication
+
   return (
     <>
       <Navbar />
@@ -60,7 +58,7 @@ export function Transactions() {
 
             <tbody>
               {transactions.map((transaction) => (
-                <tr key={transaction.id}>
+                <tr key={transaction._id}>
                   <td>{transaction.category}</td>
 
                   <td
@@ -78,7 +76,10 @@ export function Transactions() {
                   <td>{transaction.date}</td>
 
                   <td>
-                    <button className="edit-btn">Edit</button>
+                    <button 
+                      className="edit-btn"
+                      onClick={() => navigate(`/edit-transaction/${transaction._id}`)}
+                    >Edit</button>
                     <button className="delete-btn">Delete</button>
                   </td>
                 </tr>
