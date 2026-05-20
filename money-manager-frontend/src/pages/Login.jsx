@@ -23,7 +23,7 @@ export function Login() {
           password
         }
       );
-      console.log(response.data);
+      // console.log(response.data);
 
       login(response.data.data, response.data.token); // gives this to login function so that it could set user and token to provide for every other components
       navigate("/dashboard"); //it will navigate to dashboard after login

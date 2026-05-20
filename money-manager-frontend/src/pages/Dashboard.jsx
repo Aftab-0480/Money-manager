@@ -3,11 +3,14 @@ import { Navbar } from "../components/Navbar";
 import { QuickButtons } from "../components/QuickButtons";
 import { RecentTransactions } from "../components/RecentTransactions";
 import { SummaryCard } from "../components/SummaryCard";
+import { useAuth } from "../context/AuthContext";
 import './Dashboard.css';
 export function Dashboard() {
+  const { user } = useAuth();
   return (
     <>
       <Navbar />
+      <h2>Welcome, {user?.name}!</h2>
 
       <div className="summary-container">
         <SummaryCard
