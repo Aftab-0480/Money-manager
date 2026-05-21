@@ -32,6 +32,24 @@ export function Transactions() {
 
   },[token]) // we need to add token in the dependency array, because if token changes then we need to fetch transactions again with new token for authentication
 
+  const handleDelete = async (id) => {
+    try{
+      await axios.delete(
+        `http://localhost:3000/transaction/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}` // we need to send the token in the header for authentication, so that backend can verify the user and allow them to delete the transaction
+          }
+        }
+      )
+      
+      // filter() keeps items where condition is true and removes items where condition is false
+      setTransactions(transactions.filter(transaction => transaction._id !== id)); // after deleting the transaction from backend, we need to update the transactions state in frontend by filtering out the deleted transaction
+    }catch(error){
+      console.log(error);
+    }
+  }
+
   return (
     <>
       <Navbar />
@@ -80,7 +98,10 @@ export function Transactions() {
                       className="edit-btn"
                       onClick={() => navigate(`/edit-transaction/${transaction._id}`)}
                     >Edit</button>
-                    <button className="delete-btn">Delete</button>
+                    <button 
+                      className="delete-btn"
+                      onClick={() => handleDelete(transaction._id)}
+                    >Delete</button>
                   </td>
                 </tr>
               ))}
