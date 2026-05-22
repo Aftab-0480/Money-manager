@@ -16,10 +16,6 @@ export function QuickButtons() {
     });
   };
 
-  const handleViewReports = () => {
-    navigate("/view-reports");
-  };
-
   return (
     <div className="quick-buttons">
       <button className="quick-btn" onClick={handleAddIncome}>
@@ -27,9 +23,6 @@ export function QuickButtons() {
       </button>
       <button className="quick-btn" onClick={handleAddExpense}>
         Add Expense
-      </button>
-      <button className="quick-btn" onClick={handleViewReports}>
-        View Reports
       </button>
     </div>
   );

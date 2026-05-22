@@ -20,7 +20,7 @@ export function ExpenseChart() {
           },
         });
 
-        console.log(response.data);
+        // console.log(response.data);
 
         const groupedExpenses = response.data.reduce((acc, transaction) => {
           const existing = acc.find(

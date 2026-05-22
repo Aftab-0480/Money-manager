@@ -23,6 +23,7 @@ const registerUser = async (req, res) => {
         name: response.name,
         username: response.username,
         email: response.email,
+        createdAt: response.createdAt
       },
     });
   } catch (err) {
@@ -54,6 +55,7 @@ const loginUser = async (req, res) => {
         name: user.name,
         username: user.username,
         email: user.email,
+        createdAt: user.createdAt,
       },
     });
   } catch (err) {
