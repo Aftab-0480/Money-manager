@@ -6,9 +6,9 @@ import { QuickButtons } from "../components/QuickButtons";
 import { RecentTransactions } from "../components/RecentTransactions";
 import { SummaryCard } from "../components/SummaryCard";
 import { useAuth } from "../context/AuthContext";
-import './Dashboard.css';
+import "./Dashboard.css";
 export function Dashboard() {
-  const { user, token } = useAuth(); 
+  const { user, token } = useAuth();
 
   const [totalIncome, setTotalIncome] = useState(0);
   const [totalExpense, setTotalExpense] = useState(0);
@@ -23,17 +23,17 @@ export function Dashboard() {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
         setTotalIncome(response.data.totalIncome);
         setTotalExpense(response.data.totalExpense);
         setBalance(response.data.balance);
-      }catch(error){
+      } catch (error) {
         console.log(error);
       }
-    }
+    };
 
-    if(token){
+    if (token) {
       fetchSummary();
     }
   }, [token]);
@@ -41,7 +41,10 @@ export function Dashboard() {
   return (
     <>
       <Navbar />
-      <h2>Welcome, {user?.name}!</h2>
+      <div className="dashboard-greeting">
+        <h1>Dashboard</h1>
+        <p>Hey, {user?.name} 👋</p>
+      </div>
 
       <div className="summary-container">
         <SummaryCard
@@ -71,7 +74,6 @@ export function Dashboard() {
         <RecentTransactions />
       </div>
       <QuickButtons />
-      <h1>Dashboard</h1>
     </>
   );
 }
