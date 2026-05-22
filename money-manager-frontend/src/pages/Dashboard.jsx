@@ -5,14 +5,18 @@ import { Navbar } from "../components/Navbar";
 import { QuickButtons } from "../components/QuickButtons";
 import { RecentTransactions } from "../components/RecentTransactions";
 import { SummaryCard } from "../components/SummaryCard";
+import { Empty } from "../components/Empty";   // ADDED
 import { useAuth } from "../context/AuthContext";
 import "./Dashboard.css";
+
 export function Dashboard() {
   const { user, token } = useAuth();
 
   const [totalIncome, setTotalIncome] = useState(0);
   const [totalExpense, setTotalExpense] = useState(0);
   const [balance, setBalance] = useState(0);
+
+  const [hasTransactions, setHasTransactions] = useState(true); // ADDED
 
   useEffect(() => {
     const fetchSummary = async () => {
@@ -23,11 +27,23 @@ export function Dashboard() {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          },
+          }
         );
+
         setTotalIncome(response.data.totalIncome);
         setTotalExpense(response.data.totalExpense);
         setBalance(response.data.balance);
+
+        // ADDED: check if user has any transactions
+        if (
+          response.data.totalIncome === 0 &&
+          response.data.totalExpense === 0
+        ) {
+          setHasTransactions(false);
+        } else {
+          setHasTransactions(true);
+        }
+
       } catch (error) {
         console.log(error);
       }
@@ -38,9 +54,26 @@ export function Dashboard() {
     }
   }, [token]);
 
+  // ADDED: show empty page for new users
+  if (!hasTransactions) {
+    return (
+      <>
+        <Navbar />
+
+        <div className="dashboard-greeting">
+          <h1>Dashboard</h1>
+          <p>Hey, {user?.name} 👋</p>
+        </div>
+
+        <Empty />
+      </>
+    );
+  }
+
   return (
     <>
       <Navbar />
+
       <div className="dashboard-greeting">
         <h1>Dashboard</h1>
         <p>Hey, {user?.name} 👋</p>
@@ -73,6 +106,7 @@ export function Dashboard() {
         <ExpenseChart />
         <RecentTransactions />
       </div>
+
       <QuickButtons />
     </>
   );
