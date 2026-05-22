@@ -15,22 +15,19 @@ export function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    try{
-      const response = await axios.post(
-        "http://localhost:3000/user/login",
-        {
-          username, 
-          password
-        }
-      );
+    try {
+      const response = await axios.post("http://localhost:3000/user/login", {
+        username,
+        password,
+      });
       // console.log(response.data);
 
       login(response.data.data, response.data.token); // gives this to login function so that it could set user and token to provide for every other components
       navigate("/dashboard"); //it will navigate to dashboard after login
-    }catch(error){
+    } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   return (
     <div className="login-container">
@@ -52,11 +49,11 @@ export function Login() {
         onChange={(e) => setPassword(e.target.value)}
       />
 
-      <button
-        className="login-button"
-        onClick={handleLogin}
-      >
+      <button className="login-button" onClick={handleLogin}>
         Login
+      </button>
+      <button className="sign-up-button" onClick={() => navigate("/signup")}>
+        Sign Up
       </button>
     </div>
   );

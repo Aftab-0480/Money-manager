@@ -5,8 +5,6 @@ import { useNavigate } from "react-router";
 
 export function Profile() {
   const { user, logout } = useAuth();
-
-  console.log(user);
   const navigate = useNavigate();
 
   function handleLogout() {
