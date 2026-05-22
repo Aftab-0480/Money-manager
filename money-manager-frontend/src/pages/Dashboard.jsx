@@ -1,3 +1,5 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
 import { ExpenseChart } from "../components/ExpenseChart";
 import { Navbar } from "../components/Navbar";
 import { QuickButtons } from "../components/QuickButtons";
@@ -6,7 +8,36 @@ import { SummaryCard } from "../components/SummaryCard";
 import { useAuth } from "../context/AuthContext";
 import './Dashboard.css';
 export function Dashboard() {
-  const { user } = useAuth();
+  const { user, token } = useAuth(); 
+
+  const [totalIncome, setTotalIncome] = useState(0);
+  const [totalExpense, setTotalExpense] = useState(0);
+  const [balance, setBalance] = useState(0);
+
+  useEffect(() => {
+    const fetchSummary = async () => {
+      try {
+        const response = await axios.get(
+          "http://localhost:3000/transaction/summary",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+        setTotalIncome(response.data.totalIncome);
+        setTotalExpense(response.data.totalExpense);
+        setBalance(response.data.balance);
+      }catch(error){
+        console.log(error);
+      }
+    }
+
+    if(token){
+      fetchSummary();
+    }
+  }, [token]);
+
   return (
     <>
       <Navbar />
@@ -15,21 +46,21 @@ export function Dashboard() {
       <div className="summary-container">
         <SummaryCard
           title="Current Balance"
-          amount="{summary.balance}"
+          amount={balance}
           icon="💰"
           color="#2563eb"
         />
 
         <SummaryCard
           title="Total Income"
-          amount="{summary.totalIncome}"
+          amount={totalIncome}
           icon="📈"
           color="#16a34a"
         />
 
         <SummaryCard
           title="Total Expense"
-          amount="{summary.totalExpense}"
+          amount={totalExpense}
           icon="📉"
           color="#dc2626"
         />

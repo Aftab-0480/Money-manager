@@ -1,19 +1,49 @@
 import "./RecentTransactions.css";
-
-const transactions = [
-  { id: 1, category: "Food", amount: 500, type: "expense" },
-  { id: 2, category: "Salary", amount: 20000, type: "income" },
-  { id: 3, category: "Travel", amount: 1200, type: "expense" },
-  { id: 4, category: "Shopping", amount: 800, type: "expense" }
-];
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router";
 
 export function RecentTransactions() {
+  const { token } = useAuth();
+  const navigate = useNavigate();
+
+  const [transactions, setTransactions] = useState([]);
+
+  useEffect(() => {
+    async function fetchTransactions() {
+      try {
+        const response = await axios.get(
+          "http://localhost:3000/transaction",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        // latest 5 transactions
+        setTransactions(response.data.slice(0, 5));
+
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
+    if (token) {
+      fetchTransactions();
+    }
+  }, [token]);
+
   return (
     <div className="recent-container">
       <h2 className="recent-title">Recent Transactions</h2>
 
       {transactions.map((transaction) => (
-        <div className="transaction-item" key={transaction.id}>
+        <div
+          className="transaction-item"
+          key={transaction._id}
+        >
           <span className="transaction-category">
             {transaction.category}
           </span>
@@ -31,7 +61,10 @@ export function RecentTransactions() {
         </div>
       ))}
 
-      <button className="view-all-btn">
+      <button 
+        className="view-all-btn"
+        onClick={() => navigate("/transactions")}
+      >
         View All →
       </button>
     </div>

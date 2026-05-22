@@ -75,7 +75,7 @@ const updateTransaction = async (req, res, next) => {
     const updatedTransaction = req.body;
     const response = await Transaction.findByIdAndUpdate(
       { _id: transactionId, user: userId },
-      updatedTransaction,
+      updatedTransaction, 
       {
         new: true,
         runValidators: true,
