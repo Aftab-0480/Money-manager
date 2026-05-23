@@ -22,7 +22,15 @@ export function Navbar() {
   return (
     <nav className="navbar">
       <div className="navbar-logo">
-        <h2>Money Manager</h2>
+        <h2>
+          <img
+            src="/logo.png"
+            alt="Money Manager Logo"
+            className="navbar-logo-img"
+            style={{ width: "40px", height: "40px", marginRight: "8px", verticalAlign: "middle" }}
+          />
+          Money Manager
+        </h2>
       </div>
 
       <div className="navbar-links">

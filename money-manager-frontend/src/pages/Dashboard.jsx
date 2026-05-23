@@ -5,7 +5,7 @@ import { Navbar } from "../components/Navbar";
 import { QuickButtons } from "../components/QuickButtons";
 import { RecentTransactions } from "../components/RecentTransactions";
 import { SummaryCard } from "../components/SummaryCard";
-import { Empty } from "../components/Empty";   // ADDED
+import { Empty } from "../components/Empty";
 import { useAuth } from "../context/AuthContext";
 import "./Dashboard.css";
 
@@ -16,7 +16,7 @@ export function Dashboard() {
   const [totalExpense, setTotalExpense] = useState(0);
   const [balance, setBalance] = useState(0);
 
-  const [hasTransactions, setHasTransactions] = useState(true); // ADDED
+  const [hasTransactions, setHasTransactions] = useState(true);
 
   useEffect(() => {
     const fetchSummary = async () => {
@@ -34,7 +34,7 @@ export function Dashboard() {
         setTotalExpense(response.data.totalExpense);
         setBalance(response.data.balance);
 
-        // ADDED: check if user has any transactions
+        //check if user has any transactions
         if (
           response.data.totalIncome === 0 &&
           response.data.totalExpense === 0
@@ -54,7 +54,7 @@ export function Dashboard() {
     }
   }, [token]);
 
-  // ADDED: show empty page for new users
+  //show empty page for new users
   if (!hasTransactions) {
     return (
       <>
