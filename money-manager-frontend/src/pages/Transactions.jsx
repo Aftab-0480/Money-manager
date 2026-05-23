@@ -12,9 +12,12 @@ export function Transactions() {
   const {token} = useAuth();
   const navigate = useNavigate();
 
+  const [isLoading, setIsLoading] = useState(true)
+
   useEffect(() => {
     const fetchTansactions = async () => {
       try {
+        setIsLoading(true);
         const response = await axios.get(
           "/transaction",
           {
@@ -26,6 +29,8 @@ export function Transactions() {
         setTransactions(response.data);
       }catch(error){
         console.log(error);
+      } finally {
+        setIsLoading(false);
       }
     }
     fetchTansactions();
@@ -48,6 +53,19 @@ export function Transactions() {
     }catch(error){
       console.log(error);
     }
+  }
+
+  if (isLoading) {
+    return (
+      <>
+        <Navbar />
+        <div className="loading-container">
+          <div className="spinner"></div>
+          <h2>Fetching your transaction records...</h2>
+          <p>Connecting to backend data registers. Thank you for your patience.</p>
+        </div>
+      </>
+    );
   }
 
   return (

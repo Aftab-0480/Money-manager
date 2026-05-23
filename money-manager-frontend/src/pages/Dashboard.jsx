@@ -17,9 +17,11 @@ export function Dashboard() {
   const [balance, setBalance] = useState(0);
 
   const [hasTransactions, setHasTransactions] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchSummary = async () => {
+      setIsLoading(true);
       try {
         const response = await axios.get(
           "/transaction/summary",
@@ -46,6 +48,8 @@ export function Dashboard() {
 
       } catch (error) {
         console.log(error);
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -53,6 +57,19 @@ export function Dashboard() {
       fetchSummary();
     }
   }, [token]);
+
+  if (isLoading) {
+    return (
+      <>
+        <Navbar />
+        <div className="loading-container">
+          <div className="spinner"></div>
+          <h2>Securing your financial dashboard...</h2>
+          <p>Waking up the server. This may take up to a minute on the first load.</p>
+        </div>
+      </>
+    );
+  }
 
   //show empty page for new users
   if (!hasTransactions) {
