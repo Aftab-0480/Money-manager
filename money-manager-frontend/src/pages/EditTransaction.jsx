@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"; // CHANGED
-import axios from "axios";
-import { useNavigate, useParams } from "react-router-dom"; // CHANGED
+import axios from "../../api";
+import { useNavigate, useParams } from "react-router-dom"; 
 import { useAuth } from "../context/AuthContext";
 import { Navbar } from "../components/Navbar";
 import "./EditTransaction.css";
@@ -21,7 +21,7 @@ export function EditTransaction() {
     const fetchTransaction = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/transaction/${id}`,
+          `/transaction/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -49,7 +49,7 @@ export function EditTransaction() {
 
     try {
       await axios.put(
-        `http://localhost:3000/transaction/${id}`,
+        `/transaction/${id}`,
         {
           type,
           amount,

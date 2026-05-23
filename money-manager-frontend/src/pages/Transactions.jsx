@@ -3,7 +3,7 @@ import { Navbar } from "../components/Navbar";
 import "./Transactions.css";
 
 import {useState, useEffect} from "react";
-import axios from "axios";
+import axios from "../../api";
 import {useAuth} from "../context/AuthContext";
 import { useNavigate } from "react-router";
 
@@ -16,7 +16,7 @@ export function Transactions() {
     const fetchTansactions = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:3000/transaction",
+          "/transaction",
           {
             headers: {
               Authorization: `Bearer ${token}` // we need to send the token in the header for authentication, so that backend can verify the user and allow them to get transactions
@@ -35,7 +35,7 @@ export function Transactions() {
   const handleDelete = async (id) => {
     try{
       await axios.delete(
-        `http://localhost:3000/transaction/${id}`,
+        `/transaction/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}` // we need to send the token in the header for authentication, so that backend can verify the user and allow them to delete the transaction

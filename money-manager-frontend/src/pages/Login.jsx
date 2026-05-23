@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "../../api";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router";
 import { useState } from "react";
@@ -16,7 +16,7 @@ export function Login() {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:3000/user/login", {
+      const response = await axios.post("/user/login", {
         username,
         password,
       });

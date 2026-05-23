@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "../../api";
 import { useState, useEffect } from "react";
 import "./ExpenseChart.css";
 import { PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
@@ -14,7 +14,7 @@ export function ExpenseChart() {
   useEffect(() => {
     const fetchTransactions = async () => {
       try {
-        const response = await axios.get("http://localhost:3000/transaction", {
+        const response = await axios.get("/transaction", {
           headers: {
             Authorization: `Bearer ${token}`,
           },

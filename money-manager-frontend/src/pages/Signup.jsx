@@ -2,7 +2,7 @@ import "../pages/Signup.css";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router";
-import axios from "axios";
+import axios from "../../api";
 
 export function Signup() {
   const [name, setName] = useState("");
@@ -16,7 +16,7 @@ export function Signup() {
     e.preventDefault();
       try{
         const response = await axios.post(
-          "http://localhost:3000/user/signup",
+          "/user/signup",
           {
             name,
             username,

@@ -1,5 +1,5 @@
 import "./RecentTransactions.css";
-import axios from "axios";
+import axios from "../../api";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router";
@@ -14,7 +14,7 @@ export function RecentTransactions() {
     async function fetchTransactions() {
       try {
         const response = await axios.get(
-          "http://localhost:3000/transaction",
+          "/transaction",
           {
             headers: {
               Authorization: `Bearer ${token}`,

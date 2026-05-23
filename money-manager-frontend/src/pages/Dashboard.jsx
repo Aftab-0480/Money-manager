@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "../../api";
 import { useEffect, useState } from "react";
 import { ExpenseChart } from "../components/ExpenseChart";
 import { Navbar } from "../components/Navbar";
@@ -22,7 +22,7 @@ export function Dashboard() {
     const fetchSummary = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:3000/transaction/summary",
+          "/transaction/summary",
           {
             headers: {
               Authorization: `Bearer ${token}`,

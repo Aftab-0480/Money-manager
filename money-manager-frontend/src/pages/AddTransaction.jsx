@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import axios from "../../api";
 import { useNavigate } from "react-router";
 import {useAuth} from "../context/AuthContext";
 
@@ -21,7 +21,7 @@ export function AddTransaction() {
 
     try{
       const transactionData = await axios.post(
-        "http://localhost:3000/transaction",
+        "/transaction",
         {
           type,
           amount, 
