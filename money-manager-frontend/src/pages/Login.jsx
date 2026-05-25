@@ -11,9 +11,11 @@ export function Login() {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
 
     try {
       const response = await axios.post("/user/login", {
@@ -28,6 +30,14 @@ export function Login() {
       console.log(error);
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="login-container"> 
+        <p>Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="login-container">
