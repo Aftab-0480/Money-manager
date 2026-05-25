@@ -1,4 +1,4 @@
-# A simple money manager app
+# A money manager app
 
 ## Features
 - Add income and expense transactions
