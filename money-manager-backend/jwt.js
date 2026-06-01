@@ -17,7 +17,7 @@ const jwtAuthMiddleware = async (req, res, next)=> {
 }
 
 const generateToken = (userData)=>{
-    return jwt.sign(userData, process.env.jwt_secret, {expiresIn: 2000});
+    return jwt.sign(userData, process.env.jwt_secret, {expiresIn: 18000});
 }
 
 module.exports = ({jwtAuthMiddleware, generateToken});
