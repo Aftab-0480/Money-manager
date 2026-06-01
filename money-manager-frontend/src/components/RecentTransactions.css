@@ -1,5 +1,7 @@
 .recent-container {
-  width: 380px;
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
   min-height: 380px;
   background-color: white;
   border-radius: 14px;

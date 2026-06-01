@@ -1,7 +1,7 @@
 import axios from "../../api";
 import { useState, useEffect } from "react";
 import "./ExpenseChart.css";
-import { PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
+import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
 import { useAuth } from "../context/AuthContext";
 
 const COLORS = ["#2563eb", "#16a34a", "#dc2626", "#f59e0b"];
@@ -52,23 +52,25 @@ export function ExpenseChart() {
     <div className="chart-container">
       <h2>Expense Breakdown</h2>
 
-      <PieChart width={400} height={300}>
-        <Pie
-          data={expenseData}
-          cx="50%"
-          cy="50%"
-          outerRadius={100}
-          dataKey="amount"
-          nameKey="name"
-        >
-          {expenseData.map((entry, index) => (
-            <Cell key={index} fill={COLORS[index % COLORS.length]} />
-          ))}
-        </Pie>
+      <ResponsiveContainer width="100%" height={300}>
+        <PieChart>
+          <Pie
+            data={expenseData}
+            cx="50%"
+            cy="50%"
+            outerRadius={100}
+            dataKey="amount"
+            nameKey="name"
+          >
+            {expenseData.map((entry, index) => (
+              <Cell key={index} fill={COLORS[index % COLORS.length]} />
+            ))}
+          </Pie>
 
-        <Tooltip />
-        <Legend />
-      </PieChart>
+          <Tooltip />
+          <Legend />
+        </PieChart>
+      </ResponsiveContainer>
     </div>
   );
 }

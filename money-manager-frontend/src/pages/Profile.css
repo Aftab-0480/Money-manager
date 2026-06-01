@@ -1,5 +1,9 @@
+body{
+  margin: 2px;
+}
 .profile-page {
-  min-height: 100vh;
+  min-height: calc(100vh - 72px);
+  box-sizing: border-box;
   background-color: #f4f6f8;
   display: flex;
   justify-content: center;
@@ -10,7 +14,7 @@
 .profile-card {
   width: 420px;
   background-color: white;
-  padding: 32px;
+  padding: 20px;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   text-align: center;

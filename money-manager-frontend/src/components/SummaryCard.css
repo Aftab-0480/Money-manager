@@ -1,5 +1,7 @@
 .summary-card {
-  width: 280px;
+  width: 100%;
+  max-width: 280px;
+  box-sizing: border-box;
   padding: 20px;
   background-color: white;
   border-radius: 14px;

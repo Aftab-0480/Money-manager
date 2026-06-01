@@ -21,13 +21,16 @@ export function Navbar() {
 
   return (
     <nav className="navbar">
-      <div className="navbar-logo">
+      <div className="navbar-logo"
+        onClick={() => navigate("/dashboard")}
+        >
         <h2>
           <img
             src="/logo.png"
             alt="Money Manager Logo"
             className="navbar-logo-img"
             style={{ width: "40px", height: "40px", marginRight: "8px", verticalAlign: "middle" }}
+            onClick={() => navigate("/dashboard")}
           />
           Money Manager
         </h2>

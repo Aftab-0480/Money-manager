@@ -20,13 +20,12 @@
   color: #480624;
 }
 
-/* Center alignment for the loading screen layout */
 .loading-container {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 70vh; /* Adjusts nicely right under your Navbar */
+  height: 70vh; 
   text-align: center;
   font-family: sans-serif;
   color: #b3b3b3; 
@@ -37,12 +36,12 @@
   margin-bottom: 8px;
 }
 
-/* The Animated Spinner Graphic */
+
 .spinner {
   width: 50px;
   height: 50px;
-  border: 5px solid #2a2a2a; /* Dark track background */
-  border-top: 5px solid #2563eb; /* Matches your Balance card blue accent color */
+  border: 5px solid #2a2a2a; 
+  border-top: 5px solid #2563eb; 
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 24px;
