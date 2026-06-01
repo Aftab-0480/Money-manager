@@ -35,7 +35,7 @@ export function AddTransaction() {
           }
         }
       )
-      console.log("Transaction Data:", transactionData.data);
+      // console.log("Transaction Data:", transactionData.data);
 
       navigate("/transactions"); // Navigate to dashboard after adding transaction
 
