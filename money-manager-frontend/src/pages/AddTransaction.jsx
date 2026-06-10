@@ -1,105 +1,104 @@
 import { useState } from "react";
 import axios from "../../api";
-import { useNavigate } from "react-router";
-import {useAuth} from "../context/AuthContext";
-
-
+import { useNavigate, useLocation } from "react-router";
+import { useAuth } from "../context/AuthContext";
 import { Navbar } from "../components/Navbar";
-import "./AddTransaction.css";
+import { PlusCircle } from "lucide-react";
 
 export function AddTransaction() {
-  const [type, setType] = useState("income");
+  const location = useLocation();
+  const [type, setType] = useState(location.state?.type || "income");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
   const [note, setNote] = useState("");
   const [date, setDate] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const {token} = useAuth();
+  const { token } = useAuth();
 
   const handleAddTransaction = async (e) => {
     e.preventDefault();
-
-    try{
-      const transactionData = await axios.post(
+    setIsLoading(true);
+    try {
+      await axios.post(
         "/transaction",
-        {
-          type,
-          amount, 
-          category,
-          note,
-          date
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}` // we need to send the token in the header for authentication, so that backend can verify the user and allow them to add transaction
-          }
-        }
-      )
-      // console.log("Transaction Data:", transactionData.data);
-
-      navigate("/transactions"); // Navigate to dashboard after adding transaction
-
-    }catch(error){
+        { type, amount, category, note, date },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      navigate("/transactions");
+    } catch (error) {
       console.log(error);
+    } finally {
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
-    <>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
       <Navbar />
+      <div className="flex justify-center items-start px-4 py-12">
+        <div className="card p-7 w-full max-w-md">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center">
+              <PlusCircle size={18} className="text-white" />
+            </div>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Add Transaction</h1>
+          </div>
 
-      <div className="add-transaction-page">
-        <div className="form-container">
-          <h1>Add Transaction</h1>
+          <form onSubmit={handleAddTransaction} className="space-y-4">
+            <div>
+              <label className="label">Transaction Type</label>
+              <select
+                className="input-field"
+                value={type}
+                onChange={(e) => setType(e.target.value)}
+              >
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
 
-          <form 
-            className="transaction-form"
-            onSubmit={handleAddTransaction}
-          >
-            <label>Transaction Type</label>
-            <select
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-            >
-              <option>income</option>
-              <option>expense</option>
-            </select>
+            <div>
+              <label className="label">Amount</label>
+              <input className="input-field" type="number" placeholder="Enter amount"
+                value={amount} onChange={(e) => setAmount(e.target.value)} required />
+            </div>
 
-            <label>Amount</label>
-            <input
-              type="number"
-              placeholder="Enter amount"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-            />
+            <div>
+              <label className="label">Category</label>
+              <input className="input-field" type="text" placeholder="Food / Salary / Travel"
+                value={category} onChange={(e) => setCategory(e.target.value)} required />
+            </div>
 
-            <label>Category</label>
-            <input
-              type="text"
-              placeholder="Food / Salary / Travel"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            />
+            <div>
+              <label className="label">Note <span className="text-gray-400 font-normal">(optional)</span></label>
+              <textarea className="input-field resize-none min-h-[90px]" placeholder="Add a note..."
+                value={note} onChange={(e) => setNote(e.target.value)} />
+            </div>
 
-            <label>Note</label>
-            <textarea
-              placeholder="Optional note"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            ></textarea>
+            <div>
+              <label className="label">Date</label>
+              <input className="input-field" type="date"
+                value={date} onChange={(e) => setDate(e.target.value)} required />
+            </div>
 
-            <label>Date</label>
-            <input type="date"
-             value={date}
-             onChange={(e) => setDate(e.target.value)}
-            />
-
-            <button type="submit">
-              Add Transaction
-            </button>
+            <div className="flex gap-3 pt-2">
+              <button type="button" onClick={() => navigate("/transactions")}
+                className="flex-1 px-5 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+                Cancel
+              </button>
+              <button type="submit" className="btn-primary flex-1" disabled={isLoading}>
+                {isLoading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    Adding…
+                  </span>
+                ) : "Add Transaction"}
+              </button>
+            </div>
           </form>
         </div>
       </div>
-    </>
+    </div>
   );
 }
