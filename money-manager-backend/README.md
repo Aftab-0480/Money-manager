@@ -16,6 +16,7 @@ A full-stack personal finance management application that helps users track thei
 **Backend:** Node.js, Express.js, MongoDB  
 **Authentication:** JWT  
 **Tools:** Postman, Git, GitHub
+**Database and caching:** MongoDB, Redis
 
 ## Purpose
 Built to practice backend development concepts such as REST APIs, authentication, middleware, database operations, and secure route handling.
